@@ -1,0 +1,238 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Tienda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">MiTienda</div>
+    
+    <nav class="nav-contenedor-general">
+        <ul class="nav-enlaces-centro">
+            <li><a href="#inicio" id="enlace-inicio">Inicio</a></li>
+            <li class="dropdown">
+                <a href="#productos" class="dropdown-toggle" id="enlace-productos">Productos <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="#" class="enlace-categoria">Auriculares</a></li>
+                    <li><a href="#" class="enlace-categoria">Bazar</a></li>
+                    <li><a href="#" class="enlace-categoria">Belleza</a></li>
+                    <li><a href="#" class="enlace-categoria">Cargadores</a></li>
+                    <li><a href="#" class="enlace-categoria">Herramientas</a></li>
+                    <li><a href="#" class="enlace-categoria">Iluminacion</a></li>
+                    <li><a href="#" class="enlace-categoria">Parlantes</a></li>
+                    <li><a href="#" class="enlace-categoria">Varios</a></li>
+                </ul>
+            </li>
+            <li><a href="#contacto" id="enlace-contacto">Contacto</a></li>
+        </ul>
+
+        <div class="nav-acciones-derecha">
+            <div class="auth-links">
+                <a href="#" id="enlace-login">Iniciar Sesión</a>
+                <span class="separador">/</span>
+                <a href="#" id="enlace-registro">Registrarse</a>
+            </div>
+            <button class="btn-carrito-nav">🛒 Carrito (<span>0</span>)</button>
+        </div>
+    </nav>
+</header>
+
+<section class="seccion-auth" id="pantalla-login" style="display: none;">
+    <div class="tarjeta-auth">
+        <h2>Iniciar Sesión</h2>
+        <p class="subtitulo-auth">Ingresa tus datos para acceder a tu cuenta</p>
+        <form id="form-login" class="formulario-auth">
+            <div class="grupo-input-auth">
+                <label for="login-email">Correo Electrónico</label>
+                <input type="email" id="login-email" placeholder="ejemplo@correo.com" required>
+            </div>
+            <div class="grupo-input-auth">
+                <label for="login-password">Contraseña</label>
+                <input type="password" id="login-password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-enviar-auth">INGRESAR</button>
+        </form>
+    </div>
+</section>
+
+<section class="seccion-auth" id="pantalla-registro" style="display: none;">
+    <div class="tarjeta-auth">
+        <h2>Crear Cuenta</h2>
+        <p class="subtitulo-auth">Regístrate para obtener los beneficios mayoristas</p>
+        <form id="form-registro" class="formulario-auth">
+            <div class="fila-campos-auth">
+                <div class="grupo-input-auth">
+                    <label for="reg-nombre">Nombre</label>
+                    <input type="text" id="reg-nombre" placeholder="Juan" required>
+                </div>
+                <div class="grupo-input-auth">
+                    <label for="reg-apellido">Apellido</label>
+                    <input type="text" id="reg-apellido" placeholder="Pérez" required>
+                </div>
+            </div>
+            <div class="grupo-input-auth">
+                <label for="reg-email">Correo Electrónico</label>
+                <input type="email" id="reg-email" placeholder="ejemplo@correo.com" required>
+            </div>
+            <div class="grupo-input-auth">
+                <label for="reg-password">Contraseña</label>
+                <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" required>
+            </div>
+            <div class="grupo-input-auth">
+                <label for="reg-confirm-password">Confirmar Contraseña</label>
+                <input type="password" id="reg-confirm-password" placeholder="Repite tu contraseña" required>
+            </div>
+            <button type="submit" class="btn-enviar-auth">REGISTRARSE</button>
+        </form>
+    </div>
+</section>
+
+<section class="seccion-detalle-producto" id="pantalla-detalle" style="display: none;">
+    <div class="contenedor-detalle">
+        
+        <div class="detalle-col-izquierda">
+            <div class="marco-foto-detalle">
+                <img src="" id="detalle-imagen" alt="Imagen del producto">
+            </div>
+            <div class="precio-minorista-base">
+                PRECIO MINORISTA <span id="detalle-precio-minorista-abajo"></span>
+            </div>
+        </div>
+
+        <div class="detalle-col-derecha">
+            <nav class="breadcrumbs-detalle">
+                <span class="link-breadcrumb" id="breadcrumb-inicio">Inicio</span> / 
+                <span id="breadcrumb-categoria">Categoría</span> / 
+                <span id="breadcrumb-nombre">Producto</span>
+            </nav>
+
+            <h1 id="detalle-titulo">Nombre del Producto</h1>
+
+            <div class="precio-mayorista-destacado" id="detalle-precio-mayorista"></div>
+
+            <div class="bloque-compra-detalle">
+                <label for="cantidad-detalle" class="label-cantidad">Cantidad</label>
+                <input type="number" id="cantidad-detalle" value="1" min="1" class="input-cantidad-detalle">
+
+                <button class="btn-agregar-detalle" id="btn-agregar-detalle-carrito">
+                    AGREGAR AL CARRITO
+                </button>
+            </div>
+
+            <div class="descripcion-container">
+                <h3>Descripción</h3>
+                <p id="detalle-descripcion">Aquí irá la especificación técnica o descripción detallada que carguemos desde la base de datos.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<main>
+    <section class="hero-panel">
+        <div class="contenido-hero">
+            <h1>Bienvenidos a MiTienda</h1>
+            <p>Encuentra los mejores productos tecnológicos y de bazar al mejor precio.</p>
+            
+            <div class="alerta-mayorista-hero">
+                <p>💡 <strong>¡Atención!</strong> Para acceder al listado de precios mayoristas, por favor <a href="#contacto" class="link-registro-hero">Regístrate Aquí</a> o contáctanos.</p>
+            </div>
+        </div>
+    </section>
+
+<section class="contenedor-productos" id="productos">
+    <h2 id="titulo-catalogo">Catálogo de Productos</h2>
+
+    <div id="grilla-productos" class="grilla-productos">
+        </div>
+
+    <div class="contenedor-cargar-mas">
+        <button class="btn-cargar-mas" id="btnCargarMas">
+            Ver más productos <i class="fas fa-chevron-down"></i>
+        </button>
+    </div>
+</section>
+</main>
+
+<div class="whatsapp-wrapper">
+    <a href="https://wa.me/5493855978297?text=¡Hola!%20Me%20interesa%20hacer%20una%20consulta%20en%20la%20tienda." target="_blank" rel="noopener noreferrer">
+        <button class="btn-whatsapp-flotante" id="btnWhatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+    </a>
+</div>
+
+<section class="seccion-contacto" id="contacto">
+    <div class="contenedor-contacto">
+        <h2>Contacto</h2>
+        <p class="alerta-contacto">Deje su mensaje, será respondido a la brevedad</p>
+        
+        <form action="https://formspree.io/f/tu_id_formspree" method="POST" class="formulario-contacto">
+            <div class="grupo-input">
+                <label for="nombre">Nombre y Apellido</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Ej: Juan Pérez">
+            </div>
+            
+            <div class="grupo-input">
+                <label for="email">Correo Electrónico</label>
+                <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com">
+            </div>
+            
+            <div class="grupo-input">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Escriba su consulta aquí..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn-enviar-formulario">Enviar Mensaje</button>
+        </form>
+    </div>
+</section>
+
+<footer class="footer-principal">
+   <div class="footer-derecho">
+    <a href="https://www.instagram.com/servic_tecnico/" class="icono-red" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=61590309596660" class="icono-red" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+</div>
+</footer>
+
+<aside class="carrito-sidebar">
+    <div class="carrito-header">
+        <h3>Tu Carrito</h3>
+        <button class="btn-cerrar-carrito">&times;</button>
+    </div>
+    <div class="carrito-cuerpo">
+        <p class="carrito-vacio">Tu carrito está vacío.</p>
+    </div>
+    <div class="carrito-footer">
+        <div class="carrito-total">
+            <span>Total:</span>
+            <span class="precio-total">$0</span>
+        </div>
+        <button class="btn-pagar">Finalizar Compra</button>
+    </div>
+</aside>
+
+<div class="modal-overlay" id="modalConfirmacion">
+    <div class="modal-wrapper">
+        <h3 id="modalTitulo">¿Confirmar Selección?</h3>
+        <p id="modalMensaje">¿Deseas agregar unidades?</p>
+        <div class="modal-botones">
+            <button class="btn-modal-volver" id="btnModalVolver">Volver</button>
+            <button class="btn-modal-continuar" id="btnModalContinuar">Continuar</button>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'scripts/script.js' %}"></script>
+</body>
+</html>

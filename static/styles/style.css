@@ -1,0 +1,544 @@
+/* =========================================
+   VARIABLES CSS - ¡Aquí pondrás tu paleta!
+   ========================================= */
+:root {
+    --color-fondo: #f8f9fa;       /* Un gris muy claro para el fondo */
+    --color-texto: #212529;       /* Un gris oscuro casi negro para leer bien */
+    --color-primario: #0d6efd;    /* Un azul clásico de acción (Botones, links) */
+    --color-nav: #ffffff;         /* Blanco para la barra de navegación */
+    --sombra: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Reseteo básico para que se vea igual en todos los navegadores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Obliga a la página a medir como mínimo el 100% de la pantalla */
+}
+
+/* Estilos de la Barra de Navegación */
+.navbar {
+    background-color: var(--color-nav);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    box-shadow: var(--sombra);
+    position: relative;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primario);
+    flex-shrink: 0;
+}
+
+/* Contenedor que maneja flex para los dos bloques del nav */
+.nav-contenedor-general {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* Enlaces del centro: Desplazados intencionalmente a la izquierda-centro */
+.nav-enlaces-centro {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin-left: 8%; /* Empuja el bloque separándolo del logo hacia el centro */
+    margin-right: auto; /* Hace que el resto del espacio libre se vaya a la derecha */
+}
+
+.nav-enlaces-centro a {
+    text-decoration: none;
+    color: var(--color-texto);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-enlaces-centro a:hover {
+    color: var(--color-primario);
+}
+
+/* Bloque derecho: Bien contra la esquina derecha del header */
+.nav-acciones-derecha {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-shrink: 0;
+}
+
+/* Links de Autenticación alineados horizontalmente y a la misma altura */
+.auth-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.auth-links a {
+    text-decoration: none;
+    color: var(--color-texto);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.auth-links a:hover {
+    color: var(--color-primario);
+}
+
+.auth-links .separador {
+    color: #ccc;
+    user-select: none;
+}
+
+/* =========================================
+   RESTO DE ESTILOS DEL ARCHIVO (CONSERVADOS Y OPTIMIZADOS)
+   ========================================= */
+.hero { text-align: center; padding: 4rem 1rem; }
+.contenedor-productos { padding: 2rem 5%; }
+.contenedor-productos h2 { margin-bottom: 2rem; text-align: center; }
+.grilla-productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+
+.tarjeta-producto { 
+    background-color: var(--color-nav); 
+    padding: 1.5rem; 
+    border-radius: 8px; 
+    box-shadow: var(--sombra); 
+    text-align: center; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; 
+    max-width: 320px; 
+    width: 100%; 
+    margin: 0 auto; 
+}
+
+/* 1. Contenedor de imagen equilibrado */
+.contenedor-imagen { 
+    width: 100%;             
+    height: 200px;           
+    margin-bottom: 1rem; 
+    border-radius: 4px; 
+    overflow: hidden; 
+    background-color: #eeeeee; 
+    display: flex;           
+    align-items: center; 
+    justify-content: center; 
+}
+
+/* 2. Estilo base para la etiqueta img inyectada por JS */
+.contenedor-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;     
+    object-position: center;
+    transition: transform 0.4s ease-out; 
+}
+
+/* 3. Placeholder original para productos sin foto */
+.imagen-placeholder { 
+    width: 100%; 
+    height: 100%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: #888; 
+    transition: transform 0.4s ease-out; 
+}
+
+/* 4. Efecto de respaldo por si el JS está cargando */
+.tarjeta-producto:hover .contenedor-imagen img,
+.tarjeta-producto:hover .imagen-placeholder { 
+    transform: scale(1.08); 
+}
+
+.precio { font-size: 1.5rem; font-weight: bold; color: var(--color-primario); margin: 1rem 0; }
+.controles-cantidad { display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+.controles-cantidad button { width: 35px; height: 35px; font-size: 1.2rem; cursor: pointer; border: 1px solid #ccc; background-color: var(--color-fondo); border-radius: 4px; }
+.input-cantidad { width: 60px; height: 35px; text-align: center; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px; }
+.input-cantidad::-webkit-inner-spin-button, .input-cantidad::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.btn-agregar { width: 100%; padding: 0.8rem; background-color: var(--color-primario); color: var(--color-nav); border: none; border-radius: 4px; cursor: pointer; font-weight: bold; text-transform: uppercase; margin-top: auto; transition: background-color 0.3s ease; }
+.btn-agregar:hover { opacity: 0.9; }
+.btn-carrito-nav { background-color: var(--color-primario); color: var(--color-nav); border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 0.5rem; }
+
+.carrito-sidebar { position: fixed; top: 0; right: -390px; width: 380px; max-width: 100%; height: 100vh; background-color: var(--color-nav); box-shadow: -4px 0 10px rgba(0,0,0,0.15); display: flex; flex-direction: column; z-index: 1000; transition: right 0.3s ease-in-out; }
+.carrito-sidebar.active { right: 0; }
+.carrito-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; border-bottom: 1px solid #e0e0e0; }
+.btn-cerrar-carrito { background: none; border: none; font-size: 2rem; cursor: pointer; color: #888; }
+.carrito-cuerpo { flex: 1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+.item-carrito { display: flex; align-items: center; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eeeeee; }
+.mini-imagen { width: 60px; height: 60px; background-color: #eee; border-radius: 4px; }
+.item-info { flex: 1; }
+.item-info h4 { font-size: 0.95rem; margin-bottom: 0.25rem; }
+.item-precio { color: var(--color-primario); font-weight: bold; font-size: 0.9rem; }
+.btn-eliminar-item { background: none; border: none; font-size: 1.5rem; color: #ff4d4d; cursor: pointer; }
+.carrito-footer { padding: 1.5rem; border-top: 1px solid #e0e0e0; background-color: #fdfdfd; }
+.carrito-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem; }
+.precio-total { color: var(--color-texto); }
+
+.btn-pagar { width: 100%; padding: 1rem; background-color: #28a745; color: white; border: none; border-radius: 4px; font-size: 1rem; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: background-color 0.3s ease; }
+.btn-pagar:hover { background-color: #218838; }
+.mini-controles { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.5rem; }
+.mini-controles button { width: 26px; height: 26px; font-size: 0.9rem; cursor: pointer; border: 1px solid #ccc; background-color: var(--color-fondo); border-radius: 4px; display: flex; align-items: center; justify-content: center; transition: background-color 0.2s ease; }
+.mini-controles button:hover { background-color: #e0e0e0; }
+.input-mini-cantidad { width: 45px; height: 26px; text-align: center; font-size: 0.85rem; border: 1px solid #ccc; border-radius: 4px; }
+.input-mini-cantidad::-webkit-inner-spin-button, .input-mini-cantidad::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0, 0, 0, 0.5); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.modal-wrapper { background-color: var(--color-nav); padding: 2rem; border-radius: 8px; box-shadow: var(--sombra); text-align: center; max-width: 400px; width: 90%; transform: translateY(-20px); transition: transform 0.3s ease; }
+.modal-overlay.open .modal-wrapper { transform: translateY(0); }
+.modal-wrapper h3 { margin-bottom: 1rem; color: var(--color-texto); }
+.modal-wrapper p { margin-bottom: 1.5rem; color: #555; font-size: 1.1rem; }
+.modal-botones { display: flex; gap: 1rem; justify-content: center; }
+.modal-botones button { padding: 0.7rem 1.5rem; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 1rem; transition: background-color 0.2s; }
+.btn-modal-volver { background-color: #e0e0e0; color: var(--color-texto); }
+.btn-modal-volver:hover { background-color: #d5d5d5; }
+.btn-modal-continuar { background-color: var(--color-primario); color: white; }
+.btn-modal-continuar:hover { opacity: 0.9; }
+
+.dropdown { position: relative; }
+.dropdown-toggle i { font-size: 0.8rem; margin-left: 0.3rem; }
+.dropdown-menu { position: absolute; top: 100%; left: 0; background-color: var(--color-nav); min-width: 180px; list-style: none; box-shadow: var(--sombra); border-radius: 4px; padding: 0.5rem 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.2s ease-in-out; z-index: 1000; }
+.dropdown-menu li a { padding: 0.6rem 1.5rem; display: block; font-size: 0.9rem; font-weight: normal; }
+.dropdown-menu li a:hover { background-color: var(--color-fondo); color: var(--color-primario); }
+.dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.hero-panel {
+    background-image: url('../img/fondo hero-panel.png.webp'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6rem 5%; 
+    text-align: center;
+}
+.hero-contenido { max-width: 800px; animation: fadeInUp 0.8s ease-out; }
+.hero-contenido h1 { font-size: 3rem; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -1px; line-height: 1.2; }
+.hero-contenido h1::first-letter { color: var(--color-primario); }
+.hero-contenido p { font-size: 1.2rem; color: #a0aec0; margin-bottom: 2.5rem; line-height: 1.6; }
+.btn-hero-action { display: inline-flex; align-items: center; gap: 0.8rem; background-color: var(--color-primario); color: #ffffff; padding: 1rem 2.5rem; font-size: 1.1rem; font-weight: bold; text-decoration: none; border-radius: 30px; box-shadow: 0 4px 15px rgba(235, 94, 40, 0.3); transition: transform 0.2s, box-shadow 0.2s; }
+.btn-hero-action:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(235, 94, 40, 0.5); }
+.btn-hero-action i { transition: transform 0.2s; }
+.btn-hero-action:hover i { transform: translateX(4px); }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 768px) { .hero-contenido h1 { font-size: 2.2rem; } .hero-contenido p { font-size: 1rem; } }
+
+.contenedor-cargar-mas { display: flex; justify-content: center; margin-top: 3rem; }
+.btn-cargar-mas { background: none; border: 1px solid #ccc; color: #666; padding: 0.6rem 1.5rem; border-radius: 20px; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; transition: all 0.2s ease; }
+.btn-cargar-mas:hover { border-color: var(--color-primario); color: var(--color-primario); }
+
+.whatsapp-wrapper { position: fixed; bottom: 20px; right: 20px; z-index: 999; }
+.btn-whatsapp-flotante { width: 60px; height: 60px; background-color: #25d366; color: white; border: none; border-radius: 50%; font-size: 2rem; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease; }
+.btn-whatsapp-flotante:hover { transform: scale(1.1); }
+
+.footer-principal { margin-top: auto; background-color: #212529; color: white; padding: 20px; }
+.icono-red { color: #f8f9fa; font-size: 1.3rem; margin-left: 1.5rem; transition: color 0.2s; }
+.icono-red:hover { color: var(--color-primario); }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+.seccion-contacto { padding: 4rem 5%; background-color: var(--color-fondo); display: flex; justify-content: center; }
+.contenedor-contacto { max-width: 600px; width: 100%; background-color: var(--color-nav); padding: 2.5rem; border-radius: 8px; box-shadow: var(--sombra); text-align: center; }
+.contenedor-contacto h2 { margin-bottom: 0.5rem; color: var(--color-texto); }
+.alerta-contacto { color: #666; font-size: 0.95rem; font-style: italic; margin-bottom: 2rem; }
+.formulario-contacto { text-align: left; display: flex; flex-direction: column; gap: 1.2rem; }
+.grupo-input { display: flex; flex-direction: column; gap: 0.4rem; }
+.grupo-input label { font-weight: bold; font-size: 0.9rem; color: var(--color-texto); }
+.grupo-input input, .grupo-input textarea { padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; font-family: inherit; transition: border-color 0.2s; }
+.grupo-input input:focus, .grupo-input textarea:focus { outline: none; border-color: var(--color-primario); }
+.btn-enviar-formulario { background-color: var(--color-primario); color: white; border: none; padding: 1rem; font-size: 1rem; font-weight: bold; border-radius: 4px; cursor: pointer; text-transform: uppercase; transition: background-color 0.2s; margin-top: 0.5rem; }
+.btn-enviar-formulario:hover { opacity: 0.9; }
+
+.alerta-mayorista-hero { background-color: rgba(255, 193, 7, 0.15); border-left: 4px solid #ffc107; padding: 1rem; border-radius: 6px; margin-top: 1.5rem; display: inline-block; max-width: 600px; text-align: left; }
+.alerta-mayorista-hero p { color: #fff; margin: 0; font-size: 0.95rem; }
+.link-registro-hero { color: #ffc107; text-decoration: underline; font-weight: bold; transition: color 0.2s ease; }
+.link-registro-hero:hover { color: #ffe082; }
+
+/* =========================================
+   ESTILOS PARA LAS PANTALLAS DE AUTENTICACIÓN
+   ========================================= */
+.seccion-auth {
+    padding: 6rem 5% 4rem 5%;
+    background-color: var(--color-fondo);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+}
+
+.tarjeta-auth {
+    max-width: 500px;
+    width: 100%;
+    background-color: var(--color-nav);
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: var(--sombra);
+    text-align: center;
+}
+
+.tarjeta-auth h2 {
+    margin-bottom: 0.3rem;
+    color: var(--color-texto);
+    font-size: 1.8rem;
+}
+
+.subtitulo-auth {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.formulario-auth {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.grupo-input-auth {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.grupo-input-auth label {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--color-texto);
+}
+
+.grupo-input-auth input {
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    transition: border-color 0.2s;
+}
+
+.grupo-input-auth input:focus {
+    outline: none;
+    border-color: var(--color-primario);
+}
+
+/* Distribución simétrica en fila para Nombre y Apellido */
+.fila-campos-auth {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.btn-enviar-auth {
+    background-color: var(--color-primario);
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.2s;
+    margin-top: 0.5rem;
+}
+
+.btn-enviar-auth:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 480px) {
+    .fila-campos-auth {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================================
+   ESTILOS DE LA PANTALLA DETALLE DE PRODUCTO
+   ======================================================== */
+.seccion-detalle-producto {
+    padding: 4rem 5%;
+    background-color: var(--color-fondo);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-grow: 1;
+}
+
+.contenedor-detalle {
+    display: flex;
+    gap: 4rem;
+    max-width: 1100px;
+    width: 100%;
+    background-color: var(--color-nav);
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: var(--sombra);
+}
+
+/* --- Columna Izquierda --- */
+.detalle-col-izquierda {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.marco-foto-detalle {
+    width: 100%;
+    max-width: 400px;
+    background-color: #fcfcfc;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    aspect-ratio: 3 / 4; /* Mantiene la proporción vertical de catálogo */
+}
+
+.marco-foto-detalle img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Evita que la foto se deforme o mutile */
+}
+
+.precio-minorista-base {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #666;
+    letter-spacing: 0.5px;
+    text-align: left;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* --- Columna Derecha --- */
+.detalle-col-derecha {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Breadcrumbs (Ruta de navegación) */
+.breadcrumbs-detalle {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.link-breadcrumb {
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.link-breadcrumb:hover {
+    color: var(--color-primario);
+}
+
+/* Título e Identificadores */
+.detalle-col-derecha h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--color-texto);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.precio-mayorista-destacado {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--color-texto);
+    margin-bottom: 2rem;
+}
+
+/* Bloque de Acciones */
+.bloque-compra-detalle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    max-width: 400px;
+}
+
+.label-cantidad {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.input-cantidad-detalle {
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    width: 100%;
+    outline: none;
+}
+
+.input-cantidad-detalle:focus {
+    border-color: var(--color-primario);
+}
+
+.btn-agregar-detalle {
+    background-color: var(--color-primario);
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    width: 100%;
+}
+
+.btn-agregar-detalle:hover {
+    opacity: 0.9;
+}
+
+/* Área de descripción */
+.descripcion-container h3 {
+    font-size: 1.1rem;
+    color: var(--color-texto);
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.descripcion-container p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Responsivo para celulares */
+@media (max-width: 768px) {
+    .contenedor-detalle {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 1.5rem;
+    }
+    .seccion-detalle-producto {
+        padding: 1.5rem 3%;
+    }
+}
